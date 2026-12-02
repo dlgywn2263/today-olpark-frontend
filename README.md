@@ -1,56 +1,93 @@
-# Welcome to your Expo app 👋
+# 오늘도 올팍 — 프론트엔드
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**OLPARK SAFEZONE(가칭)**: 올림픽공원 이용자 모두를 위한 안전·접근성·일상 운동 통합 안내 앱
 
-## Get started
+한국체육산업개발(주) 2026년도 공공데이터 활용 경진대회 출품작의 모바일 앱 프론트엔드 저장소입니다.
 
-1. Install dependencies
+> **현재 상태:** 개발 환경 구성만 끝난 상태이며, 기능은 아직 구현되지 않았습니다. 아래 기능은 기획 단계의 목표입니다.
 
-   ```bash
-   npm install
-   ```
+## 서비스 소개
 
-2. Start the app
+올림픽공원은 인근 주민이 매일 걷고 달리는 생활 공원이면서, 대형 공연·행사로 수만 명이 모이는 공간입니다. 이 앱은 공원을 이용하는 모든 사람을 대상으로 합니다. 핵심 사용자는 인근 주민이고, 공연 관람객, 처음 온 방문객, 이동 약자(휠체어·유모차·고령자 동반)도 함께 도움을 받습니다.
 
-   ```bash
-   npx expo start
-   ```
+### 핵심 영역 (계획)
 
-In the output, you'll find options to open the app in a
+| 영역 | 내용 |
+|---|---|
+| **SAFEZONE** | 오늘의 공원 상황, 혼잡도·통제 구역 지도, 긴급지원(119 연결·가까운 AED·현재 위치 안내) |
+| **CARE MAP** | 이동 조건(일반·휠체어·유모차·고령자)별 경로와 편의시설 안내 |
+| **MATE** | 산책 명소, 러닝 코스 추천·기록, 스포츠센터·수영장 강좌 목록 |
+| **제보** | 파손·장애물 등 현장 위험 제보 (‘확인 전’으로 구분 표시) |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+하단 탭은 **홈 · 지도 · 운동 · 제보 · 마이**로 구성하고, 긴급 버튼을 별도로 둡니다.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 원칙
 
-## Get a fresh project
+- 모든 정보에 출처, 기준 시각, ‘추정’ 여부를 표시합니다.
+- 현장에서 확인되지 않은 경로나 시설은 안내하지 않습니다.
+- 119 자동 신고는 하지 않습니다. 사용자가 직접 전화를 겁니다.
+- 위치와 러닝 기록은 기기에만 저장합니다.
 
-When you're ready, run:
+## 기술 스택
+
+| 구분 | 사용 기술 | 버전 |
+|---|---|---|
+| 프레임워크 | Expo (React Native) | SDK 58.1 / RN 0.88.1 |
+| 라우팅 | Expo Router (파일 기반) | 58.0 |
+| 언어 | TypeScript (strict) | 6.0 |
+| UI | React / React Native Web | 19.3 / 0.21 |
+
+함께 사용할 예정인 기술:
+
+- **백엔드:** Supabase (DB, Storage, Edge Functions)
+- **지도:** WebView 안에서 카카오맵 JS SDK
+
+## 시작하기
+
+### 필요 환경
+
+- Node.js 20 이상 (개발 환경: 24.20.0)
+- 휴대폰에서 실행하려면 SDK 58을 지원하는 최신 **Expo Go** 앱
+
+### 설치와 실행
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+터미널에 QR 코드가 나오면 휴대폰의 Expo Go로 스캔합니다. `w`를 누르면 웹 브라우저에서 열립니다.
 
-### Other setup steps
+### 스크립트
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| 명령 | 설명 |
+|---|---|
+| `npm start` | 개발 서버 실행 |
+| `npm run android` | 안드로이드에서 실행 |
+| `npm run ios` | iOS에서 실행 |
+| `npm run web` | 웹 브라우저에서 실행 |
+| `npm run lint` | ESLint 검사 |
+| `npm run typecheck` | TypeScript 타입 검사 |
 
-## Learn more
+## 폴더 구조
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+olpark-app/
+├── src/
+│   └── app/            # Expo Router 화면 (파일 = 경로)
+│       ├── _layout.tsx # 루트 레이아웃
+│       └── index.tsx   # 첫 화면
+├── assets/             # 아이콘, 스플래시 등 이미지
+├── app.json            # Expo 앱 설정
+└── tsconfig.json       # TypeScript 설정 (@/* → src/*)
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 개발 규칙
 
-## Join the community
+- **패키지는 `npx expo install 패키지명`으로 설치합니다.** `npm install`로 설치하면 SDK 58과 맞지 않는 버전이 들어갈 수 있습니다.
+- import에는 `@/` 경로 별칭을 사용합니다. 예: `import Foo from '@/components/Foo'`
+- 커밋 전에 `npm run typecheck`와 `npm run lint`를 통과시킵니다.
 
-Join our community of developers creating universal apps.
+## 참고 사항
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- 프로젝트 경로에 한글이 있으면 로컬 안드로이드(Gradle) 빌드가 실패할 수 있습니다. Expo Go와 EAS Build에는 영향이 없습니다.
