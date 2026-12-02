@@ -39,7 +39,7 @@
 
 함께 사용할 예정인 기술:
 
-- **백엔드:** Supabase (DB, Storage, Edge Functions)
+- **백엔드:** Spring Boot (별도 저장소)
 - **지도:** WebView 안에서 카카오맵 JS SDK
 
 ## 시작하기
